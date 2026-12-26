@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Kecukupan Plot</title>
+</head>
+<body>
+  <h1>Cek Kecukupan Plot</h1>
+  <form id="form-plot">
+    <p>
+      <label for="kebutuhan">Jumlah plot yang dibutuhkan</label>
+      <input id="kebutuhan" type="number" min="0" step="1" value="30" required>
+    </p>
+    <p>
+      <label for="tersedia">Jumlah plot yang tersedia</label>
+      <input id="tersedia" type="number" min="0" step="1" value="24" required>
+    </p>
+    <button type="submit">Hitung</button>
+  </form>
+  <p id="hasil" role="status"></p>
+
+  <script>
+    const form = document.querySelector('#form-plot');
+    const kebutuhan = document.querySelector('#kebutuhan');
+    const tersedia = document.querySelector('#tersedia');
+    const hasil = document.querySelector('#hasil');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const tambahan = Math.max(0, kebutuhan.valueAsNumber - tersedia.valueAsNumber);
+      hasil.textContent = `Plot tambahan yang diperlukan: ${tambahan}`;
+    });
+  </script>
+</body>
+</html>
